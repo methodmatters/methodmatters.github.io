@@ -47,8 +47,51 @@ Put them in `assets/img/<post file name without .markdown>/` and link them like 
 ![Short description of the chart]({{site.baseurl}}/assets/img/2026-03-01-my-new-post/chart.png)
 ```
 
-Images are centered and scaled to the text width automatically. In dark mode,
-charts with a transparent background get a white background so they stay readable.
+Images are centered automatically. Large ones show up to 900px wide (a bit wider
+than the text); smaller ones keep their own size. On phones they fill the screen.
+In dark mode, charts with a transparent background get a white background so they
+stay readable.
+
+**Click to enlarge:** if an image file is at least 15% larger than its displayed
+size, readers can click it to see it full-screen. Nothing to do in the post.
+
+### Size and resolution
+
+Only the size in **pixels** matters on the web; the dpi number in the file doesn't.
+
+| Kind of image | Save at | Format |
+|---|---|---|
+| Charts, word clouds, heatmaps | **1800px wide** (about 1800 × 1200 for a 3:2 chart) | PNG |
+| Photos, screenshots | 1800px wide | JPG (quality 80–85) for photos, PNG for screenshots |
+| Small images (album covers, logos) | their own size; show smaller with `width="320"` | JPG or PNG |
+
+Why 1800px: the widest an image is shown is 900px, and Retina screens use two pixels
+per point, so 1800px stays sharp and still gives readers more detail when they
+click to enlarge. Bigger files are fine but only make the page slower; aim for
+under ~500 KB per image.
+
+R (ggplot2):
+
+```r
+ggsave("chart.png", plot, width = 9, height = 6, dpi = 200)   # 1800 × 1200 px
+```
+
+Python (matplotlib / seaborn):
+
+```python
+fig, ax = plt.subplots(figsize=(9, 6))
+# ... plot ...
+fig.savefig("chart.png", dpi=200, bbox_inches="tight")          # ~1800 × 1200 px
+```
+
+Tips:
+
+- Keep the figure **about 8–10 inches wide** with default font sizes. Text then reads
+  well at 900px; a much wider figure (e.g. 15 inches) makes the labels tiny.
+- **Trim empty margins.** Word clouds especially come out with lots of white space
+  around them, which makes the cloud itself small. In R, `par(mar = c(0, 0, 0, 0))`
+  before plotting, or `magick::image_trim(magick::image_read("cloud.png"))`.
+- A **white background** is the safest choice; transparent works too (see dark mode above).
 
 ## 4. Code
 
