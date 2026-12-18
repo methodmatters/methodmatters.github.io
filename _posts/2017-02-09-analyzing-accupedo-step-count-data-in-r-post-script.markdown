@@ -42,7 +42,14 @@ The fixed effects estimates (for our parameters of interest) returned by the mod
 
 <table class="tableizer-table"><thead><tr class="tableizer-firstrow"><th style="text-align: center;"></th><th style="text-align: center;">Estimate</th><th style="text-align: center;">Std. Error</th><th style="text-align: center;">df</th><th style="text-align: center;">t value</th><th style="text-align: center;">Pr(&gt;|t|)</th><th style="text-align: center;">Starz!</th></tr></thead><tbody><tr><td style="text-align: center;">(Intercept)</td><td style="text-align: center;">-5058.821</td><td style="text-align: center;">195.432</td><td style="text-align: center;">876</td><td style="text-align: center;">-25.89</td><td style="text-align: center;">&lt; 2e-16</td><td style="text-align: center;">***</td></tr><tr><td style="text-align: center;">hour</td><td style="text-align: center;">1080.434</td><td style="text-align: center;">5.764</td><td style="text-align: center;">8250</td><td style="text-align: center;">187.45</td><td style="text-align: center;">&lt; 2e-16</td><td style="text-align: center;">***</td></tr><tr><td style="text-align: center;">week_weekendWeekend</td><td style="text-align: center;">1243.278</td><td style="text-align: center;">368.958</td><td style="text-align: center;">896</td><td style="text-align: center;">3.37</td><td style="text-align: center;">0.000785</td><td style="text-align: center;">***</td></tr><tr><td style="text-align: center;">hour:week_weekendWeekend</td><td style="text-align: center;">-248.194</td><td style="text-align: center;">10.998</td><td style="text-align: center;">8266</td><td style="text-align: center;">-22.57</td><td style="text-align: center;">&lt; 2e-16</td><td style="text-align: center;">***</td></tr></tbody></table>
 
-<pre class="GEM3DMTCFGB" id="rstudio_console_output" style="-webkit-text-stroke-width: 0px; -webkit-user-select: text; background-color: white; border: none; color: black; font-family: 'Lucida Console'; font-size: 10pt !important; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: 15px; margin: 0px; orphans: auto; outline: none; text-align: -webkit-left; text-indent: 0px; text-transform: none; white-space: pre-wrap !important; widows: auto; word-break: break-all; word-spacing: 0px;" tabindex="0">---<br/>Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre>
+
+
+```text
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+
+
   
 And check it out: we have a statistically significant interaction - huzzah! (Note that the calculation of p-values for multi-level models [is](https://stat.ethz.ch/pipermail/r-help/2006-May/094765.html){:target="_blank"} [not at all](http://bbolker.github.io/mixedmodels-misc/glmmFAQ.html#what-are-the-p-values-listed-by-summaryglmerfit-etc.-are-they-reliable){:target="_blank"} [straightforward](http://stats.stackexchange.com/questions/22988/how-to-obtain-the-p-value-check-significance-of-an-effect-in-a-lme4-mixed-mode){:target="_blank"} and the lme4 package won't compute them by itself; the **lmerTest **package computes the p-values and returns them with the model summary).  
   

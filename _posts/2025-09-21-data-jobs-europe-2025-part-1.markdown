@@ -1,6 +1,7 @@
 ---
 layout: post
-title: 'Inside the 2025 Data Labor Market in Europe: <br /> <i> What 8,086 job ads tell us about the roles, technologies and skills that really matter </i>'
+title: 'Inside the 2025 Data Labor Market in Europe'
+subtitle: 'What 8,086 job ads tell us about the roles, technologies and skills that really matter'
 date: '2025-09-21T07:00:00.000-01:00'
 author: Method Matters
 tags:

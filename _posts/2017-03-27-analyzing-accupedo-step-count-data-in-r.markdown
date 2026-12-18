@@ -103,7 +103,18 @@ The estimates given:
 
 <table class="tableizer-table"><thead><tr class="tableizer-firstrow"><th style="text-align: center;"></th><th style="text-align: center;">Estimate</th><th style="text-align: center;">Std. Error</th><th style="text-align: center;">t value</th><th style="text-align: center;">Pr(&gt;|t|)</th><th style="text-align: center;">Starz!</th></tr></thead><tbody><tr><td style="text-align: center;">(Intercept)</td><td style="text-align: center;">17277.29</td><td style="text-align: center;">681.76</td><td style="text-align: center;">25.342</td><td style="text-align: center;">&lt; 2e-16</td><td style="text-align: center;">***</td></tr><tr><td style="text-align: center;">temp</td><td style="text-align: center;">87.21</td><td style="text-align: center;">52.31</td><td style="text-align: center;">1.667</td><td style="text-align: center;">0.096</td><td style="text-align: center;">.</td></tr></tbody></table>
 
-<pre class="GEM3DMTCFGB" id="rstudio_console_output" style="-webkit-text-stroke-width: 0px; -webkit-user-select: text; background-color: white; border: none; color: black; font-family: 'Lucida Console'; font-size: 10pt !important; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: 15px; margin: 0px; orphans: auto; outline: none; text-align: -webkit-left; text-indent: 0px; text-transform: none; white-space: pre-wrap !important; widows: auto; word-break: break-all; word-spacing: 0px;" tabindex="0">---<br/>Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1<br/><br/>Residual standard error: 7798 on 653 degrees of freedom<br/>Multiple R-squared:  0.004238, Adjusted R-squared:  0.002713 <br/>F-statistic: 2.779 on 1 and 653 DF,  p-value: 0.09597</pre>
+
+
+```text
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 7798 on 653 degrees of freedom
+Multiple R-squared:  0.004238, Adjusted R-squared:  0.002713
+F-statistic: 2.779 on 1 and 653 DF,  p-value: 0.09597
+```
+
+
 
 
 The model estimates that I walk an additional 87.21 steps for each degree increase in the daily average temperature. However, the p-value associated with this estimate shows only [a nonsignificant trend toward significance](https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/){:target="_blank"}.  
@@ -152,7 +163,18 @@ summary(lm(steps~temp + as.factor(week_weekend)+ temp:as.factor(week_weekend),
 
 <table class="tableizer-table"><thead><tr class="tableizer-firstrow"><th style="text-align: center;"></th><th style="text-align: center;">Estimate</th><th style="text-align: center;">Std. Error</th><th style="text-align: center;">t value</th><th style="text-align: center;">Pr(&gt;|t|)</th><th style="text-align: center;">Starz!</th></tr></thead><tbody><tr><td style="text-align: center;">(Intercept)</td><td style="text-align: center;">19178.76</td><td style="text-align: center;">774.45</td><td style="text-align: center;">24.76</td><td style="text-align: center;">&lt; 2e-16</td><td style="text-align: center;">***</td></tr><tr><td style="text-align: center;">temp</td><td style="text-align: center;">23.46</td><td style="text-align: center;">59.52</td><td style="text-align: center;">0.39</td><td style="text-align: center;">0.69</td><td style="text-align: center;"></td></tr><tr><td style="text-align: center;">as.factor(week_weekend)Weekend</td><td style="text-align: center;">-6982.66</td><td style="text-align: center;">1486.25</td><td style="text-align: center;">-4.70</td><td style="text-align: center;">0.00</td><td style="text-align: center;">***</td></tr><tr><td style="text-align: center;">temp:as.factor(week_weekend)Weekend</td><td style="text-align: center;">246.76</td><td style="text-align: center;">113.76</td><td style="text-align: center;">2.17</td><td style="text-align: center;">0.03</td><td style="text-align: center;">*</td></tr></tbody></table>
 
-<pre class="GEM3DMTCFGB" id="rstudio_console_output" style="-webkit-text-stroke-width: 0px; -webkit-user-select: text; background-color: white; border: none; color: black; font-family: 'Lucida Console'; font-size: 10pt !important; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: 15px; margin: 0px; orphans: auto; outline: none; text-align: -webkit-left; text-indent: 0px; text-transform: none; white-space: pre-wrap !important; widows: auto; word-break: break-all; word-spacing: 0px;" tabindex="0">---<br/>Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1<br/><br/>Residual standard error: 7560 on 651 degrees of freedom<br/>Multiple R-squared:  0.06682, Adjusted R-squared:  0.06252 <br/>F-statistic: 15.54 on 3 and 651 DF,  p-value: 9.005e-10<br/></pre>
+
+
+```text
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 7560 on 651 degrees of freedom
+Multiple R-squared:  0.06682, Adjusted R-squared:  0.06252
+F-statistic: 15.54 on 3 and 651 DF,  p-value: 9.005e-10
+```
+
+
   
 The results show that the interaction term is statistically significant; we already understood the shape and meaning of the interaction with the above plot.  
   
@@ -188,7 +210,14 @@ Which gives the following result:
 
 <table class="tableizer-table"><thead><tr class="tableizer-firstrow"><th style="text-align: center;">Model</th><th style="text-align: center;">Res.Df</th><th style="text-align: center;">RSS</th><th style="text-align: center;">Df</th><th style="text-align: center;">Sum of Sq</th><th style="text-align: center;">F</th><th style="text-align: center;">Pr(&gt;F)</th></tr></thead><tbody><tr><td style="text-align: center;">1</td><td style="text-align: center;">652</td><td style="text-align: center;">3.75E+10</td><td style="text-align: center;"></td><td style="text-align: center;"></td><td style="text-align: center;"></td><td style="text-align: center;"></td></tr><tr><td style="text-align: center;">2</td><td style="text-align: center;">651</td><td style="text-align: center;">3.72E+10</td><td style="text-align: center;">1</td><td style="text-align: center;">268916758</td><td style="text-align: center;">4.70</td><td style="text-align: center;">0.03 * </td></tr></tbody></table>
 
-<pre class="GEM3DMTCFGB" id="rstudio_console_output" style="-webkit-text-stroke-width: 0px; -webkit-user-select: text; background-color: white; border: none; color: black; font-family: 'Lucida Console'; font-size: 10pt !important; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: 15px; margin: 0px; orphans: auto; outline: none; text-align: -webkit-left; text-indent: 0px; text-transform: none; white-space: pre-wrap !important; widows: auto; word-break: break-all; word-spacing: 0px;" tabindex="0">---<br/>Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre>
+
+
+```text
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+
+
   
 As noted by a commenter below, the significance test of the interaction term reported above and this model comparison are statistically equivalent. The general conclusion is that adding the interaction term results in a statistically significant decrease in the residual sum of squares. In other words, we can better predict my step count if we include the interaction term.  
   
