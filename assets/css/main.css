@@ -197,6 +197,26 @@ img { max-width: 100%; height: auto; }
 .post-body h3, .post-body h4 { font-size: 18px; margin: 32px 0 0; }
 .post-body img, .post-body iframe { display: block; max-width: 100%; margin: 28px auto 0; border-radius: 6px; }
 .post-body img { height: auto; background: var(--img-bg); }
+/* Large images may be wider than the text column (up to 900px), centered
+   on it; smaller images keep their own size. */
+.post-body > p > img, .post-body > img {
+  max-width: min(900px, calc(100vw - 48px));
+  position: relative; left: 50%; transform: translateX(-50%); margin-left: 0; margin-right: 0;
+}
+.post-body img.zoomable { cursor: zoom-in; }
+.post-body img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Click-to-enlarge overlay */
+.zoom-overlay {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: rgba(10, 12, 14, 0.9); cursor: zoom-out;
+}
+.zoom-overlay img { max-width: 100%; max-height: 100%; width: auto; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.zoom-overlay button {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 22px;
+  background: rgba(255,255,255,0.15); color: #fff; font: 500 22px/1 var(--sans); cursor: pointer;
+}
+.zoom-overlay button:hover { background: rgba(255,255,255,0.25); }
 /* interactive network graphs embedded in two posts (fixed 1000px wide) */
 .post-body #mynetwork { max-width: 100%; background: #fff; }
 .post-body iframe { border: 1px solid var(--line); background: #fff; }

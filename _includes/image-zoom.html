@@ -1,0 +1,56 @@
+<script>
+  // Click (or press Enter on) an image in a post that is shown smaller than
+  // its real size to see it full-screen. Click, Esc or × closes it.
+  (function () {
+    var images = document.querySelectorAll('.post-body img');
+    if (!images.length) return;
+
+    function markIfShrunk(img) {
+      if (img.closest('a')) return;                        // linked images keep their link
+      if (img.naturalWidth > img.clientWidth * 1.15) {     // only when enlarging adds real detail
+        img.classList.add('zoomable');
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', (img.alt ? img.alt + ': ' : '') + 'enlarge image');
+      }
+    }
+
+    function open(img) {
+      var lastFocus = document.activeElement;
+      var overlay = document.createElement('div');
+      overlay.className = 'zoom-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', img.alt || 'Enlarged image');
+      var big = document.createElement('img');
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Close');
+      close.textContent = '×';
+      overlay.appendChild(big);
+      overlay.appendChild(close);
+      function shut() {
+        overlay.remove();
+        document.removeEventListener('keydown', onKey);
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      }
+      function onKey(e) { if (e.key === 'Escape') shut(); }
+      overlay.addEventListener('click', shut);
+      document.addEventListener('keydown', onKey);
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(overlay);
+      close.focus();
+    }
+
+    images.forEach(function (img) {
+      if (img.complete) markIfShrunk(img); else img.addEventListener('load', function () { markIfShrunk(img); });
+      img.addEventListener('click', function () { if (img.classList.contains('zoomable')) open(img); });
+      img.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && img.classList.contains('zoomable')) { e.preventDefault(); open(img); }
+      });
+    });
+  })();
+</script>
