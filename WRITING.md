@@ -33,6 +33,12 @@ toc: false                    # optional, only to hide the contents list
   when a post has two or more. Use `#` for chapters and `##` for anything that
   shouldn't be listed. `toc: false` hides it.
 
+## Links
+
+Write links as plain markdown: `[text](https://example.com)`. Links to other
+websites open in a new tab automatically, so `{:target="_blank"}` isn't needed
+(older posts that have it still work). Links within the blog open in the same tab.
+
 ## 3. Images
 
 Put them in `assets/img/<post file name without .markdown>/` and link them like this:
