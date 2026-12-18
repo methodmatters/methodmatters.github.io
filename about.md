@@ -19,8 +19,8 @@ Posts cover the data job market in Europe, the measurement validity of step coun
 ## Elsewhere
 
 {: .button-list}
-- [Bluesky](https://bsky.app/profile/{{ site.social-bluesky }})
-- [LinkedIn](https://www.linkedin.com/in/{{ site.social-linkedin }})
-- [GitHub](https://github.com/{{ site.social-github }})
+- [Bluesky](https://bsky.app/profile/{{ site.social-bluesky }}){:target="_blank" rel="noopener"}
+- [LinkedIn](https://www.linkedin.com/in/{{ site.social-linkedin }}){:target="_blank" rel="noopener"}
+- [GitHub](https://github.com/{{ site.social-github }}){:target="_blank" rel="noopener"}
 - [Email](mailto:{{ site.social-email }})
-- [RSS feed]({{ '/feed.xml' | relative_url }})
+- [RSS feed]({{ '/feed.xml' | relative_url }}){:target="_blank" rel="noopener"}
