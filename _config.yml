@@ -27,13 +27,14 @@ social:
 # Google Analytics (only loaded on the live site)
 google_analytics: "G-DEXJ7MWQ28"
 
-# Comments (giscus). Filled in once Discussions and the giscus app are
-# set up on the repo; comments stay hidden while repo-id is empty.
+# Comments (giscus): stored in this repo's GitHub Discussions, in the
+# Announcements category (only you and giscus can start threads there).
+# Empty repo-id hides comments.
 giscus:
   repo: methodmatters/methodmatters.github.io
-  repo-id:
-  category:
-  category-id:
+  repo-id: MDEwOlJlcG9zaXRvcnkxOTg4Mzg4NTQ=
+  category: Announcements
+  category-id: DIC_kwDOC9oKRs4DNyA5
 
 # Markdown and code highlighting
 markdown: kramdown
