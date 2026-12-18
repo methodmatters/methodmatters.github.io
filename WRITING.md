@@ -111,3 +111,40 @@ git push
 ```
 
 GitHub Pages rebuilds the site within a minute or two.
+
+## To do: About page bio
+
+The About page (`about.md`) has a hidden placeholder where the bio goes:
+
+```html
+<!-- BIO: add 3–5 sentences here: what you do, your background, and why the blog is called Method Matters. -->
+```
+
+Replace that line with your text. It shows under the welcome line. The idea is to
+stay semi-anonymous: no name and no employer on the page, while the LinkedIn link
+lets anyone who checks confirm the blog is yours.
+
+Starting points to rewrite in your own words:
+
+**A. Short**
+
+> I work with data in Belgium. Here I write about the methods behind data analysis:
+> statistics, R and Python, text analysis, and the occasional side project. How you
+> get to a result matters as much as the result itself, hence the name.
+
+**B. Short, with a nod to LinkedIn**
+
+> (A), plus: If you'd like to know who's behind the blog, you'll find me on
+> [LinkedIn](https://www.linkedin.com/in/mike-friedman).
+
+**C. Fuller**
+
+> I work with data in Belgium, and I've been writing this blog since 2013, first on
+> Blogger and since 2019 here. The posts are about the methods behind data analysis:
+> statistics, R and Python, text analysis, and whatever data I happen to be curious
+> about, from step counters to song lyrics. How you get to a result matters as much
+> as the result itself, hence the name. I'm on [LinkedIn](https://www.linkedin.com/in/mike-friedman)
+> if you'd like to know more.
+
+Things to decide: how to describe your job (kept vague above), the real reason for
+the name, and whether the blog history in (C) is right.
