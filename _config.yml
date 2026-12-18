@@ -1,65 +1,60 @@
 title: Method Matters Blog
-description: > # this means to ignore newlines until "baseurl:"
+description: >
   A blog about data science, statistics, and data analysis with
-  open-source software. 
+  open-source software.
 permalink: ':title/'
-baseurl: # "/flexible-jekyll" # the subpath of your site, e.g. /blog
-url: "https://methodmatters.github.io" # the base hostname & protocol for your site, e.g. http://example.com
-site-twitter: #if your site has a twitter account, enter it here
-
-# Author Settings
-author: Method Matters Blog # add your name
-author-img: Anscombe_80s_square_font.png # add your photo
-about-author: Welcome to my blog! This is a space where I write about data science, statistics, and data analysis. # add description
-social-twitter: uselesspvalues # add your Twitter handle
-# social-facebook: # add your Facebook handle
-social-github: methodmatters # add your Github handle
-social-linkedin: mike-friedman # add your Linkedin handle
-social-email: methodmattersblog@gmail.com # add your Email address
-
-# Disqus
-discus-identifier: methodmatters # mr-brown # add your discus identifier
-
-# Tracker
-# analytics: UA-147974154-1 # Google Analytics G-DEXJ7MWQ28
-# https://www.deepanseeralan.com/tech/google-universal-analytics-to-google-analytics-4/
-# analytics:
-#   provider: "google-gtag"
-#   google:
-#     tracking_id: "G-DEXJ7MWQ28"
-# https://stackoverflow.com/questions/65374564/google-analytics-tag-not-working-on-jekyll-with-gh-pages
-# https://desiredpersona.com/google-analytics-jekyll/
-google_analytics: "G-DEXJ7MWQ28"
-
-
-
-# Build Settings
-# Conversion
-markdown:    kramdown
-highlighter: rouge
-# highlighter: none
-
-# time zone for post dates
+baseurl: ""
+url: "https://methodmatters.github.io"
 timezone: Europe/Brussels
 
-# Markdown Processors
+# Author and links (shown in the header, footer and About page)
+author: Method Matters Blog
+avatar: /assets/img/avatar.png
+social-bluesky: methodmatters.bsky.social
+social-github: methodmatters
+social-linkedin: mike-friedman
+social-email: methodmattersblog@gmail.com
+
+# Used by jekyll-seo-tag for share previews and search engines
+logo: /assets/img/avatar.png
+social:
+  name: Method Matters Blog
+  links:
+    - https://bsky.app/profile/methodmatters.bsky.social
+    - https://github.com/methodmatters
+    - https://www.linkedin.com/in/mike-friedman
+
+# Google Analytics (only loaded on the live site)
+google_analytics: "G-DEXJ7MWQ28"
+
+# Comments (giscus). Filled in once Discussions and the giscus app are
+# set up on the repo; comments stay hidden while repo-id is empty.
+giscus:
+  repo: methodmatters/methodmatters.github.io
+  repo-id:
+  category:
+  category-id:
+
+# Markdown and code highlighting
 markdown: kramdown
+highlighter: rouge
 kramdown:
   input: GFM
   auto_ids: true
   syntax_highlighter: rouge
 
-# kramdown:
-#  input: GFM
-#  syntax_highlighter: rouge
 plugins:
   - jekyll-sitemap
-  - jekyll-paginate
-  - jemoji
   - jekyll-feed
+  - jekyll-seo-tag
+  - jemoji
   - jekyll-gist
 
-paginate: 8
-paginate_path: "/page/:num"
+# Every page and post gets the avatar as its share-preview image
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/avatar.png
 
-exclude: ["node_modules", "gulpfile.js", "package.json", "yarn.lock"]
+exclude: ["README.md", "WRITING.md", "Gemfile", "Gemfile.lock", "vendor"]

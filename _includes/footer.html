@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.author }}</span>
+    <span>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      {% if site.social-bluesky %}· <a href="https://bsky.app/profile/{{ site.social-bluesky }}">Bluesky</a>{% endif %}
+      {% if site.social-github %}· <a href="https://github.com/{{ site.social-github }}">GitHub</a>{% endif %}
+      {% if site.social-linkedin %}· <a href="https://www.linkedin.com/in/{{ site.social-linkedin }}">LinkedIn</a>{% endif %}
+    </span>
+  </div>
+</footer>

@@ -1,0 +1,18 @@
+{%- assign nav = "posts" -%}
+{%- if page.url == "/tags/" -%}{%- assign nav = "tags" -%}{%- endif -%}
+{%- if page.url == "/about/" -%}{%- assign nav = "about" -%}{%- endif -%}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ site.avatar | relative_url }}" alt="" width="40" height="40">
+      <span>Method Matters</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if nav == "posts" %} aria-current="page"{% endif %}>Posts</a>
+      <a href="{{ '/tags/' | relative_url }}"{% if nav == "tags" %} aria-current="page"{% endif %}>Tags</a>
+      <a href="{{ '/about/' | relative_url }}"{% if nav == "about" %} aria-current="page"{% endif %}>About</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      {% include social-icons.html %}
+    </nav>
+  </div>
+</header>
