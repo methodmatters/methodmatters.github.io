@@ -214,6 +214,9 @@ html .post-body table {
   border-collapse: separate; border-spacing: 0; table-layout: auto;
   font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--text); background: transparent;
 }
+/* Older posts wrap tables in <div style="width:1000px; overflow-x: scroll">:
+   keep those inside the text column */
+.post-body div[style*="width"] { max-width: 100%; overflow-x: auto !important; }
 html .post-body table tr,
 html .post-body table tr:nth-child(even) { background: transparent; }
 html .post-body table tbody tr:hover { background: var(--row-hover); }
@@ -291,4 +294,6 @@ html .post-body table thead tr:last-child > th { border-bottom: 1px solid var(--
   .post-body { font-size: 18px; }
   .archive-year li, .tag-group li { flex-direction: column; gap: 0; }
   .site-nav > a:not(.icon-link) { padding: 12px 8px; }
+  /* the same links are in the footer and on the About page */
+  .site-nav .icon-link, .nav-divider { display: none; }
 }
