@@ -17,11 +17,11 @@ blogger_orig_url: https://methodmatters.blogspot.com/2017/05/analyzing-wine-data
 ---
 
    
-In my [last post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-04-10-analyzing-wine-data-in-python-part-1/2017-04-10-analyzing-wine-data-in-python-part-1.markdown %} ){:target="_blank"}, I discussed modeling wine price using Lasso regression. In this post, I'll return to this dataset and describe some analyses I did to predict wine type (red vs. white), using other information in the data. We'll again use Python for our analysis, and will focus on a basic ensemble machine learning method: Random Forests.  
+In my [last post]{{ site.baseurl }}({% link _posts/2017-04-10-analyzing-wine-data-in-python-part-1.markdown %} ){:target="_blank"}, I discussed modeling wine price using Lasso regression. In this post, I'll return to this dataset and describe some analyses I did to predict wine type (red vs. white), using other information in the data. We'll again use Python for our analysis, and will focus on a basic ensemble machine learning method: Random Forests.  
 
 *[Edit: the data used in this blog post are now available on [Github](https://github.com/methodmatters/wine_data){:target="_blank"}.]*
   
-As described in my [previous post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-04-10-analyzing-wine-data-in-python-part-1/2017-04-10-analyzing-wine-data-in-python-part-1.markdown %} ){:target="_blank"}, the dataset contains information on 2000 different wines. Half of these wines are red wines, and the other half are white wines. Because the outcome we will predict has equal numbers of both classes, we can describe our dataset as *balanced*. (In most applied problems, we are often not so lucky, and there are a host of available methods for class predictions with unbalanced data).  
+As described in my [previous post]{{ site.baseurl }}({% link _posts/2017-04-10-analyzing-wine-data-in-python-part-1.markdown %} ){:target="_blank"}, the dataset contains information on 2000 different wines. Half of these wines are red wines, and the other half are white wines. Because the outcome we will predict has equal numbers of both classes, we can describe our dataset as *balanced*. (In most applied problems, we are often not so lucky, and there are a host of available methods for class predictions with unbalanced data).  
   
 The dataset contains a number of variables or features that can be easily used in a predictive model: the abv (alcohol by volume) percentage, the year the wine was produced, its retail price (which we focused on in the previous post) and the appellation region (area of production). The head of the dataset looks like this:  
 

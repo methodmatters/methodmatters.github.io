@@ -22,7 +22,7 @@ In this post, we will examine the harmonic properties of songs in my music colle
 
 # The Data
 
-The data for this blog post come from the digital music (.mp3) files on my computer. I have most of the music I've listened to over the past 10 years in a digital format, and I extracted the artist, album, and musical genre information from ID3 tags included in the files (using code adapted from a [previous blog post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2018-02-12-editing-id3-tags-mp3-meta-data-in-python/2018-02-12-editing-id3-tags-mp3-meta-data-in-python.markdown %} ){:target="_blank"}). 
+The data for this blog post come from the digital music (.mp3) files on my computer. I have most of the music I've listened to over the past 10 years in a digital format, and I extracted the artist, album, and musical genre information from ID3 tags included in the files (using code adapted from a [previous blog post]{{ site.baseurl }}({% link _posts/2018-02-12-editing-id3-tags-mp3-meta-data-in-python.markdown %} ){:target="_blank"}). 
 
 I then used the artist and album information to get the song mode and key for each album track from the [Spotify API](https://developer.spotify.com/){:target="_blank"}, which has catalogued this information for a huge number of albums. I queried the Spotify API using Python and the excellent [Spotipy](https://spotipy.readthedocs.io/en/2.12.0/#){:target="_blank"} package. In total, I was able to retrieve the mode and key information for about 80% of the albums in my digital collection (obscure or niche recordings are not always available on Spotify).
 
@@ -990,4 +990,4 @@ In the next blog post, we'll examine how to extract, clean, and visualize data f
 
 ---
 
-[^1]: Don't get me wrong - I love rap music and have [written about it]{{site.baseurl}}({% link _posts/Old_Blog_Transfer/2018-04-22-nas-vs-doom-model-based-text-analysis/2018-04-22-nas-vs-doom-model-based-text-analysis.markdown %} ){:target="_blank"} [extensively]{{ site.baseurl }}({% link _posts/2020-07-06-transfer-learning-influential-rap-albums.markdown %} ){:target="_blank"} [on this blog]{{ site.baseurl }}({% link _posts/2020-09-23-network-community-detection.markdown %} ){:target="_blank"}.
+[^1]: Don't get me wrong - I love rap music and have [written about it]{{site.baseurl}}({% link _posts/2018-04-22-nas-vs-doom-model-based-text-analysis.markdown %} ){:target="_blank"} [extensively]{{ site.baseurl }}({% link _posts/2020-07-06-transfer-learning-influential-rap-albums.markdown %} ){:target="_blank"} [on this blog]{{ site.baseurl }}({% link _posts/2020-09-23-network-community-detection.markdown %} ){:target="_blank"}.

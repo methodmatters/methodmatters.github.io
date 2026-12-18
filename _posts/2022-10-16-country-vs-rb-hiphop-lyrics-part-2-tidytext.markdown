@@ -133,7 +133,7 @@ The column *lyrics_clean* contains the song lyrics, from which I've removed carr
 
 # The Tidy Approach to Text Analysis
 
-We have already used the [tidy](https://vita.had.co.nz/papers/tidy-data.html){:target="_blank"} approach to [text analysis](https://www.tidytextmining.com/){:target="_blank"} in a [previous post]{{site.baseurl}}({% link _posts/Old_Blog_Transfer/2018-06-06-sentiment-use-across-course-of/2018-06-06-sentiment-use-across-course-of.markdown %} ){:target="_blank"} examining the text of Pitchfork music reviews. The basic idea behind the tidytext framework is that we represent our data with 1 line per token (a sub-division of a longer text, typically a single word although here we will use two-word combinations called bigrams), keeping track of important meta-data (e.g. the song title, genre, etc.) in additional columns.  
+We have already used the [tidy](https://vita.had.co.nz/papers/tidy-data.html){:target="_blank"} approach to [text analysis](https://www.tidytextmining.com/){:target="_blank"} in a [previous post]{{site.baseurl}}({% link _posts/2018-06-06-sentiment-use-across-course-of.markdown %} ){:target="_blank"} examining the text of Pitchfork music reviews. The basic idea behind the tidytext framework is that we represent our data with 1 line per token (a sub-division of a longer text, typically a single word although here we will use two-word combinations called bigrams), keeping track of important meta-data (e.g. the song title, genre, etc.) in additional columns.  
 
 # Step 1: Lyrics Texts to Bigrams
 

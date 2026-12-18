@@ -201,7 +201,7 @@ Finally, note that you can hover over each point to get additional information f
 
 The words that are most typical of R&B/hip-hop (vs. country) are displayed in a list to the right of the plot (under the title "Top R&B/Hip-Hop"). We can get a broader sense of these typical words by looking at the upper-left quadrant of the plot. The words that are most characteristic of R&B/hip-hop (regardless of whether or not they also occur in country music) are displayed in a list at the right of the plot under the title "Characteristic". 
 
-Many but not all of these words are vulgarities that I will display in the plot but not repeat here. As we've seen [elsewhere on this blog]{{site.baseurl}}({% link _posts/Old_Blog_Transfer/2018-04-22-nas-vs-doom-model-based-text-analysis/2018-04-22-nas-vs-doom-model-based-text-analysis.markdown %} ){:target="_blank"}, this type of language is very characteristic of rap & hip-hop. The most typical non-vulgar words in the upper-left quadrant include **shawty**, **woo** and **game** (a word often used to describe the rap music industry).
+Many but not all of these words are vulgarities that I will display in the plot but not repeat here. As we've seen [elsewhere on this blog]{{site.baseurl}}({% link _posts/2018-04-22-nas-vs-doom-model-based-text-analysis.markdown %} ){:target="_blank"}, this type of language is very characteristic of rap & hip-hop. The most typical non-vulgar words in the upper-left quadrant include **shawty**, **woo** and **game** (a word often used to describe the rap music industry).
 
 ### Words Unique to Country
 

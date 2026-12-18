@@ -25,7 +25,7 @@ blogger_orig_url: https://methodmatters.blogspot.com/2018/04/nas-vs-doom-model-b
 ---
 
   
-In this post, we'll return to analyzing rap lyrics using statistical and data analytic tools (the [first posts]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2013-12-28-watch-throne-part_1/2013-12-28-watch-throne-part_1.markdown %} ){:target="_blank"} of [this]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2014-04-17-jay-z-magna-carta-part-1/2014-04-17-jay-z-magna-carta-part-1.markdown %} ){:target="_blank"} [blog]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2014-06-01-kanye-westyeezus-part-1/2014-06-01-kanye-westyeezus-part-1.markdown %} ){:target="_blank"} dealt primarily with this topic). Specifically, in this post we will be looking at the collective work, in the form of the songs from all official studio albums, of two elder rap statesmen: [Nas](https://en.wikipedia.org/wiki/Nas){:target="_blank"} and [DOOM](https://en.wikipedia.org/wiki/MF_Doom){:target="_blank"}. The goal of the analysis presented in this post will be to: 1) clean and explore the text data 2) build a model to predict the rapper (e.g. Nas or DOOM) of a song, given the song lyrics and 3) use the results of our model to understand the linguistic choices that differentiate the two artists.   
+In this post, we'll return to analyzing rap lyrics using statistical and data analytic tools (the [first posts]{{ site.baseurl }}({% link _posts/2013-12-28-watch-throne-part_1.markdown %} ){:target="_blank"} of [this]{{ site.baseurl }}({% link _posts/2014-04-17-jay-z-magna-carta-part-1.markdown %} ){:target="_blank"} [blog]{{ site.baseurl }}({% link _posts/2014-06-01-kanye-westyeezus-part-1.markdown %} ){:target="_blank"} dealt primarily with this topic). Specifically, in this post we will be looking at the collective work, in the form of the songs from all official studio albums, of two elder rap statesmen: [Nas](https://en.wikipedia.org/wiki/Nas){:target="_blank"} and [DOOM](https://en.wikipedia.org/wiki/MF_Doom){:target="_blank"}. The goal of the analysis presented in this post will be to: 1) clean and explore the text data 2) build a model to predict the rapper (e.g. Nas or DOOM) of a song, given the song lyrics and 3) use the results of our model to understand the linguistic choices that differentiate the two artists.   
   
 ## The Data 
 
@@ -49,7 +49,7 @@ The head of this dataset can be seen below:
 
 As can be seen in the above screenshot, the text is pretty messy. There are carriage returns (indicated by "*\n*"), information about the producers (e.g. "*Faith N & Nas*" in the first line), the artist (e.g. "*Nas*," "*Grand Wizard + Nas*"), and the song structure ("*Intro*," "*Hook*," etc.).  
   
-In order to clean up the text, we'll adapt a function we've used in [previous]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-06-08-analyzing-wine-data-in-python-part-3/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"} [posts]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-11-06-using-word2vec-to-analyze-word/2017-11-06-using-word2vec-to-analyze-word.markdown %} ){:target="_blank"}. This function removes the carriage returns in the text, removes the text between brackets (e.g. [Intro]), removes non-letters and numbers, converts the text to lower case, removes stopwords, stems the text, and removes any remaining words with only 1 character. Note that we have to slightly adapt our stemming algorithm, otherwise it stems "Nas" (one of the artists in our dataset) to "na."  
+In order to clean up the text, we'll adapt a function we've used in [previous]{{ site.baseurl }}({% link _posts/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"} [posts]{{ site.baseurl }}({% link _posts/2017-11-06-using-word2vec-to-analyze-word.markdown %} ){:target="_blank"}. This function removes the carriage returns in the text, removes the text between brackets (e.g. [Intro]), removes non-letters and numbers, converts the text to lower case, removes stopwords, stems the text, and removes any remaining words with only 1 character. Note that we have to slightly adapt our stemming algorithm, otherwise it stems "Nas" (one of the artists in our dataset) to "na."  
   
 Our function looks like this:  
 
@@ -221,7 +221,7 @@ Other notable frequently-occurring words include "get" and "got." Clearly, obtai
   
 ### Document-Term Matrix and Train-Test Split
   
-Before we can begin modeling, we need to represent our text data in a matrix format. I go over this in more detail a [previous blog post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-06-08-analyzing-wine-data-in-python-part-3/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"}; in short we create a document-term matrix (documents in the rows, words in the columns) and include a column for every word in our dataset. We will extract binary indicators - if a word is present in a song, the relevant column for the given row takes on a value of 1; otherwise it takes on a value of zero. We only retain words which appear in 25 or more songs.  
+Before we can begin modeling, we need to represent our text data in a matrix format. I go over this in more detail a [previous blog post]{{ site.baseurl }}({% link _posts/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"}; in short we create a document-term matrix (documents in the rows, words in the columns) and include a column for every word in our dataset. We will extract binary indicators - if a word is present in a song, the relevant column for the given row takes on a value of 1; otherwise it takes on a value of zero. We only retain words which appear in 25 or more songs.  
   
 We use sklearn's count vectorizer, specifying we want binary indicators, unigrams and bigrams (as we did above), and then split the data into training and test samples with the following code:  
 
@@ -252,7 +252,7 @@ With our data and the parameters supplied above, we extract 589 different text f
   
 ### Random Forest
  
-We will first create a random forest model with our training data to predict the rapper, using the words from the song lyrics as predictive features. We will use a similar approach for building the random forest model as we did in a [previous post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-06-08-analyzing-wine-data-in-python-part-3/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"}. We then extract the feature importances from our model and plot them using seaborn. The following code accomplishes all of this:  
+We will first create a random forest model with our training data to predict the rapper, using the words from the song lyrics as predictive features. We will use a similar approach for building the random forest model as we did in a [previous post]{{ site.baseurl }}({% link _posts/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"}. We then extract the feature importances from our model and plot them using seaborn. The following code accomplishes all of this:  
  
 {% highlight python %}    
 # Prepare and run Random Forest  
@@ -312,7 +312,7 @@ On the whole, we do quite well! There are 2 songs in our test data that are by N
   
 ### LASSO Regression 
 
-We will now create a LASSO regression model to predict the rapper, given the song lyrics. We model using the same training and test sets as we did for the random forest model above. (For more details about LASSO regression please see this [previous post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-04-10-analyzing-wine-data-in-python-part-1/2017-04-10-analyzing-wine-data-in-python-part-1.markdown %} ){:target="_blank"}).  
+We will now create a LASSO regression model to predict the rapper, given the song lyrics. We model using the same training and test sets as we did for the random forest model above. (For more details about LASSO regression please see this [previous post]{{ site.baseurl }}({% link _posts/2017-04-10-analyzing-wine-data-in-python-part-1.markdown %} ){:target="_blank"}).  
   
 We then extract the features with the largest positive and negative penalized coefficients and plot them. The following code accomplishes all of this:  
 
@@ -382,7 +382,7 @@ The results seem comparable to the random forest model above!
 
 Let's compare the model performance in a more structured way via ROC curves.  
   
-We first calculate the predicted probabilities for both models, and then create and visualize the ROC curves with the following code (adapted from that used in [previous]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-05-26-analyzing-wine-data-in-python-part-2/2017-05-26-analyzing-wine-data-in-python-part-2.markdown %} ){:target="_blank"} [posts]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-06-08-analyzing-wine-data-in-python-part-3/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"}):  
+We first calculate the predicted probabilities for both models, and then create and visualize the ROC curves with the following code (adapted from that used in [previous]{{ site.baseurl }}({% link _posts/2017-05-26-analyzing-wine-data-in-python-part-2.markdown %} ){:target="_blank"} [posts]{{ site.baseurl }}({% link _posts/2017-06-08-analyzing-wine-data-in-python-part-3.markdown %} ){:target="_blank"}):  
 
 {% highlight python %}  
 # pretty ROC curves  
@@ -445,7 +445,7 @@ In this post, we analyzed songs on the official studio albums of Nas and DOOM. W
   
 *Coming Up Next*  
   
-In the next post, we'll return to the data on [Pitchfork music reviews]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-12-07-clustering-music-genres-with-r/2017-12-07-clustering-music-genres-with-r.markdown %} ){:target="_blank"}, and will use R and the tidytext framework to analyze the sentiment of the review texts.  
+In the next post, we'll return to the data on [Pitchfork music reviews]{{ site.baseurl }}({% link _posts/2017-12-07-clustering-music-genres-with-r.markdown %} ){:target="_blank"}, and will use R and the tidytext framework to analyze the sentiment of the review texts.  
   
 Stay tuned!  
   

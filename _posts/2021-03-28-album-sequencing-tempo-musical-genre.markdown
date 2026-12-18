@@ -22,7 +22,7 @@ In this post, we will return to a dataset we examined [previously]{{ site.baseur
   
 # The Data
 
-The data for this blog post come from the digital music (.mp3) files on my computer. I have most of the music I've listened to over the past 10 years in a digital format, and I extracted the artist, album, and musical genre information from ID3 tags included in the files (using code adapted from a [previous blog post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2018-02-12-editing-id3-tags-mp3-meta-data-in-python/2018-02-12-editing-id3-tags-mp3-meta-data-in-python.markdown %} ){:target="_blank"}).[^1] 
+The data for this blog post come from the digital music (.mp3) files on my computer. I have most of the music I've listened to over the past 10 years in a digital format, and I extracted the artist, album, and musical genre information from ID3 tags included in the files (using code adapted from a [previous blog post]{{ site.baseurl }}({% link _posts/2018-02-12-editing-id3-tags-mp3-meta-data-in-python.markdown %} ){:target="_blank"}).[^1] 
 
 I then used the artist and album information to get the tempo for each album track from the [Spotify API](https://developer.spotify.com/){:target="_blank"}, which has catalogued this information for a huge number of albums. I queried the Spotify API using Python and the excellent [Spotipy](https://spotipy.readthedocs.io/en/2.12.0/#){:target="_blank"} package. In total, I was able to retrieve the tempo information for about 80% of the albums in my digital collection (obscure or niche recordings are not always available on Spotify).
 

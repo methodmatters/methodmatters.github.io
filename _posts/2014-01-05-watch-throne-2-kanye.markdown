@@ -11,7 +11,7 @@ blogger_id: tag:blogger.com,1999:blog-6687932293729802096.post-58744621748641528
 blogger_orig_url: https://methodmatters.blogspot.com/2014/01/rap-text-analysis-watch-throne-kanye.html
 ---
 
-In my [last post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2013-12-28-watch-throne-part_1/2013-12-28-watch-throne-part_1.markdown %} ){:target="_blank"}, I described some first text analyses I did with R, using wordclouds to visualize language use in Kanye West and Jay-Z's collaborative 2011 album "Watch the Throne."  
+In my [last post]{{ site.baseurl }}({% link _posts/2013-12-28-watch-throne-part_1.markdown %} ){:target="_blank"}, I described some first text analyses I did with R, using wordclouds to visualize language use in Kanye West and Jay-Z's collaborative 2011 album "Watch the Throne."  
   
 This post presents some more statistically-oriented analyses of language use in "Watch the Throne," again with an eye towards presenting results in a visually intuitive way.   
   

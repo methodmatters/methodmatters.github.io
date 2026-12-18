@@ -11,7 +11,7 @@ blogger_orig_url: https://methodmatters.blogspot.com/2014/06/kanye-westyeezus-pa
 ---
 
 
-The [previous]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2014-04-17-jay-z-magna-carta-part-1/2014-04-17-jay-z-magna-carta-part-1.markdown %} ){:target="_blank"} [posts]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2014-05-05-jay-z-magna-carta-part-2/2014-05-05-jay-z-magna-carta-part-2.markdown %} ){:target="_blank"} detailed some of the analysis I did about Jay Z's "Magna Carta" album. In the current post, I'm going to be writing about some of the explorations I've done with Kanye West's most recent album "Yeezus."  
+The [previous]{{ site.baseurl }}({% link _posts/2014-04-17-jay-z-magna-carta-part-1.markdown %} ){:target="_blank"} [posts]{{ site.baseurl }}({% link _posts/2014-05-05-jay-z-magna-carta-part-2.markdown %} ){:target="_blank"} detailed some of the analysis I did about Jay Z's "Magna Carta" album. In the current post, I'm going to be writing about some of the explorations I've done with Kanye West's most recent album "Yeezus."  
   
 The basic process was the same as in the previous post about Magna Carta. I took the text from Rap Genius and loaded it into R. I aggregated the data to the song and artist level, and only kept the text recited/rapped by Kanye. This resulted in a dataset with 10 rows, each row containing all of Kanye's lines for a given song.  
   

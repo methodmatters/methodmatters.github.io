@@ -13,7 +13,7 @@ blogger_orig_url: https://methodmatters.blogspot.com/2017/02/analyzing-accupedo-
 ---
 
 
-In the [previous post]{{ site.baseurl }}({% link _posts/Old_Blog_Transfer/2017-01-21-analyzing-accupedo-step-count-data-in-r_4/2017-01-21-analyzing-accupedo-step-count-data-in-r_4.markdown %} ){:target="_blank"}, I plotted the relationship between hour of the day and step count for weekdays and weekend days. The trend was clear from the visualization: I walk fewer steps on weekend days and my step count increases more slowly across the hours of the day on weekends (vs. weekdays).  
+In the [previous post]{{ site.baseurl }}({% link _posts/2017-01-21-analyzing-accupedo-step-count-data-in-r_4.markdown %} ){:target="_blank"}, I plotted the relationship between hour of the day and step count for weekdays and weekend days. The trend was clear from the visualization: I walk fewer steps on weekend days and my step count increases more slowly across the hours of the day on weekends (vs. weekdays).  
   
 I think that the visualization is clear enough, and I'm less and less interested in formal statistical inference for these sorts of problems. In something so exploratory, what exactly would a p-value mean, and what's the added value of a statistically significant p-value when we already have a lot of data and some nice visualizations of fairly clear patterns?  
   
