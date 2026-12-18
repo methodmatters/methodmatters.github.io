@@ -1,37 +1,39 @@
 ---
-layout: main
+layout: default
 ---
-<article class="article-page">
-  <div class="page-content">
-    {% if page.img %}
-    <div class="page-cover-image">
-      <figure>
-        <img class="page-image" src={{ "/assets/img/" | prepend: site.baseurl | append : page.img}} alt="{{page.title}}">
-        {% if page.fig-caption %}
-          <figcaption>{{page.fig-caption}}</figcaption>
-        {% endif %}
-      </figure>
-    </div> <!-- End Page Cover Image -->
-    {% else %}
+<article class="post">
+  <header class="post-header">
+    <a class="back-link" href="{{ '/' | relative_url }}">← All posts</a>
+    <div class="post-meta">{{ page.date | date: "%B %-d, %Y" }} · {% include reading-time.html content=content %}</div>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
+    {% if page.tags.size > 0 %}
+    <div class="tag-list">
+      {% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | append: '' | cgi_escape }}">{{ tag }}</a>{% endfor %}
+    </div>
     {% endif %}
-    <div class="wrap-content">
-      <header class="header-page">
-        <h1 class="page-title">{{page.title}}</h1>
-        <div class="page-date"><span>{{page.date | date: '%Y, %b %d'}}&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
-      </header>
-      {{content | markdownify}}
-      <div class="page-footer">
-        <div class="page-share">
-          <a href="https://twitter.com/intent/tweet?text={{ page.title }}&url={{ site.url }}{{ page.url }}" title="Share on Twitter" rel="nofollow" target="_blank">Twitter</a>
-          <a href="https://facebook.com/sharer.php?u={{ site.url }}{{ page.url }}" title="Share on Facebook" rel="nofollow" target="_blank">Facebook</a>
-        </div>
-        <div class="page-tag">
-          {% for tag in page.tags %}
-            <a href="{{site.baseurl}}/tags#{{tag}}" class="tag">&#35; {{ tag }}</a>
-          {% endfor %}
-        </div>
-      </div>
-      {% include disqus.html %}
-    </div> <!-- End Wrap Content -->
-  </div> <!-- End Page Content -->
-</article> <!-- End Article Page -->
+  </header>
+
+  {%- capture intro_boxes -%}{% include series.html %}{% include toc.html content=content %}{%- endcapture -%}
+  <div class="post-header">
+    {%- if intro_boxes != "" %}
+    <div class="post-intro-boxes">{{ intro_boxes }}</div>
+    {%- else %}
+    <div class="post-intro-boxes post-intro-rule"></div>
+    {%- endif %}
+  </div>
+
+  <div class="post-body">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    {% if page.previous or page.next %}
+    <nav class="post-nav" aria-label="More posts">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>← Previous</small><span>{{ page.previous.title }}</span></a>{% endif %}
+      {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Next →</small><span>{{ page.next.title }}</span></a>{% endif %}
+    </nav>
+    {% endif %}
+    {% include comments.html %}
+  </footer>
+</article>

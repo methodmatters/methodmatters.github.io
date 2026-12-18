@@ -1,0 +1,25 @@
+{%- comment -%}
+  Series box. A post joins a series with one front matter line:
+    series: Data Jobs in Europe
+  All posts with exactly the same name are listed, oldest first.
+  The box appears once a series has two or more parts.
+{%- endcomment -%}
+{%- if page.series -%}
+{%- assign series_posts = site.posts | where: "series", page.series | sort: "date" -%}
+{%- if series_posts.size > 1 -%}
+{%- for p in series_posts -%}{%- if p.url == page.url -%}{%- assign series_part = forloop.index -%}{%- endif -%}{%- endfor -%}
+<aside class="series" aria-label="Series">
+  <div class="box-label">Series</div>
+  <div class="series-title">{{ page.series }} <span>· Part {{ series_part }}</span></div>
+  <ol>
+    {%- for p in series_posts %}
+    {%- if p.url == page.url %}
+    <li aria-current="page">{{ p.title }} <span class="this">(this post)</span></li>
+    {%- else %}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="year">{{ p.date | date: "%Y" }}</span></li>
+    {%- endif %}
+    {%- endfor %}
+  </ol>
+</aside>
+{%- endif -%}
+{%- endif -%}

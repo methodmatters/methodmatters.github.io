@@ -1,0 +1,23 @@
+{%- comment -%}
+  "On this page" list, built from the post's # (level 1) headings.
+  Shown when a post has two or more of them; hide it with `toc: false`.
+{%- endcomment -%}
+{%- unless page.toc == false -%}
+{%- assign toc_parts = include.content | split: "<h1" -%}
+{%- if toc_parts.size > 2 -%}
+<nav class="toc" aria-label="On this page">
+  <div class="box-label">On this page</div>
+  <ol>
+    {%- for toc_part in toc_parts offset:1 %}
+    {%- assign toc_heading = toc_part | split: "</h1>" | first -%}
+    {%- assign toc_attrs = toc_heading | split: ">" | first -%}
+    {%- assign toc_id = toc_attrs | split: 'id="' | last | split: '"' | first -%}
+    {%- assign toc_text = toc_heading | remove_first: toc_attrs | remove_first: ">" | strip_html | strip -%}
+    {%- if toc_text != "" %}
+    <li><a href="#{{ toc_id }}">{{ toc_text }}</a></li>
+    {%- endif -%}
+    {%- endfor %}
+  </ol>
+</nav>
+{%- endif -%}
+{%- endunless -%}

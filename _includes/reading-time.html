@@ -1,0 +1,23 @@
+{%- comment -%}
+  Reading time for a post, counting prose only.
+  Everything inside <pre>…</pre> (code, console output, also code hidden
+  in <details>) and <table>…</table> is left out before counting words.
+  Use: {% include reading-time.html content=post.content %}
+{%- endcomment -%}
+{%- assign rt_text = include.content -%}
+{%- assign rt_cut = "pre,table" | split: "," -%}
+{%- for rt_tag in rt_cut -%}
+  {%- assign rt_open = "<" | append: rt_tag -%}
+  {%- assign rt_close = "</" | append: rt_tag | append: ">" -%}
+  {%- assign rt_parts = rt_text | split: rt_open -%}
+  {%- assign rt_keep = rt_parts.first -%}
+  {%- for rt_part in rt_parts offset:1 -%}
+    {%- assign rt_after = rt_part | append: " " | split: rt_close | last -%}
+    {%- assign rt_keep = rt_keep | append: " " | append: rt_after -%}
+  {%- endfor -%}
+  {%- assign rt_text = rt_keep -%}
+{%- endfor -%}
+{%- assign rt_words = rt_text | strip_html | number_of_words -%}
+{%- assign rt_minutes = rt_words | plus: 249 | divided_by: 250 -%}
+{%- if rt_minutes < 1 -%}{%- assign rt_minutes = 1 -%}{%- endif -%}
+{{ rt_minutes }} min read
